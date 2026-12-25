@@ -1,0 +1,119 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لمّتنا | تحدّي الفريقين</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:14px;background:radial-gradient(ellipse at top right,#302453,transparent 55%),#100f21;color:#faf8ff;font:16px Tahoma,Arial,sans-serif;min-height:100vh}header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{margin:0;font-size:33px;color:#ffe17e}button{font: bold 15px Arial;color:inherit;background:#302e49;border:0;border-radius:13px;padding:12px;cursor:pointer;touch-action:manipulation;min-height:44px}button:active{transform:scale(.96)}button:disabled{opacity:.42;cursor:default}nav{position:sticky;top:0;background:#151329ed;z-index:1;padding:9px 0;margin:12px 0;border-radius:16px}nav button,.row button{flex:1;color:#151329;font-size:17px;overflow-wrap:anywhere}.a{background:#63e7da}.b{background:#ff9eb6}strong{display:block;font-size:28px;margin-top:3px}small,footer{color:#c9c4dc}progress{width:100%;height:8px;accent-color:#ffda69;margin:12px 0 18px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}article,dialog{background:#211f39;border:1px solid #ffffff17;border-radius:22px;padding:12px}article{background:linear-gradient(125deg,var(--t),#201e36 72%)}h3{margin:0 0 12px;display:flex;align-items:center;gap:10px;font-size:19px}i{font-style:normal;font-size:30px}h3 small{margin-right:auto;font-size:13px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tiles button{background:#15142bdb;color:#99efe5;font-size:19px;border:1px solid #ffffff12}.tiles button:nth-child(3n+2){color:#ffe177}.tiles button:nth-child(3n){color:#ffaf97}dialog{text-align:center;color:inherit;width:min(94%,490px);padding:18px}dialog::backdrop{background:#070619dc;backdrop-filter:blur(6px)}figure{margin:18px 0;background:radial-gradient(ellipse,#524579,#2d2949);border-radius:18px;padding:22px 5px;font-size:49px;direction:ltr}h2{font-size:23px;line-height:1.6}em{font-style:normal;color:#ffdf75}p{line-height:1.6}.go{background:#ffe17e;color:#171329;width:100%;font-size:19px}.none{width:100%;margin-top:10px}footer{margin:20px 0;font-size:13px}svg{width:180px;display:block;margin:auto}a{color:#93e5ff}#end{text-align:center;color:#ffdf75} @media(max-width:360px){button{padding:9px}body{padding:9px}}
+</style>
+<header><h1>لمّتنا ✦</h1><button onclick="undo()" id="back">↶ تراجع</button><button onclick="resetGame()">جولة جديدة</button></header>
+<nav id="score"></nav><div id="end"></div><div class="row"><b>اختر الموضوع والنقاط</b><small id="count"></small></div><progress max="42" value="0"></progress><main></main>
+<footer>اضغط اسم الفريق لتغييره<button onclick="document.querySelector('#refs').showModal()">المراجع</button></footer>
+<dialog id="refs"><h2>من مراجع الأسئلة</h2>
+<p><a href="https://elcinema.com/work/1010631/cast">السينما • باب الحارة</a></p>
+<p><a href="https://www.spl.com.sa/ar/news/how-cristiano-ronaldo-broke-the-rsl-scoring-record">دوري روشن</a> • <a href="https://www.premierleague.com/en/news/482481">البريميرليغ</a></p>
+<p><a href="https://landoftrivia.com/game-of-thrones-trivia-questions/">Game of Thrones</a> • <a href="https://www.mathsisfun.com/geometry/pythagoras-areas.html">فيثاغورس</a></p>
+<p><a href="https://www.me.ford.com/en/sau/cars/mustang/gt/">فورد</a> • <a href="https://science.nasa.gov/venus/venus-facts/">ناسا</a></p><button onclick="this.closest(&quot;dialog&quot;).close()">رجوع</button></dialog>
+<dialog id="quiz"></dialog><script>
+const topics=['باب الحارة','الدوري السعودي','قيم أوف ثرونز','رياضيات','الدوري الإنجليزي','سيارات','معلومات عامة'],icon=['🏮','🏆','⚔️','📐','⚽','🏎️','🌍'],colors=['#593835','#164944','#414574','#52345f','#413576','#5e3045','#20516a']
+const bank=`💈✂️|مين كان يحلق للرجال ويداوي الجروح في حارة الضبع؟|أبو عصام
+🏘️🚪|وش اسم الحارة اللي يسكنها أبو عصام وأبو حاتم؟|حارة الضبع
+☕🫖|مين صاحب قهوة الحارة وأبو البنات؟|أبو حاتم
+🎭💪|مين الممثل اللي لعب دور معتز في الجزء الأول؟|وائل شرف
+🧔🏻‍♂️👩🏻|وش صلة القرابة بين أبو شهاب وأم عصام؟|أخوها
+🥖🔥|مين الفرّان اللي أدّى دوره حسن دكاك؟|أبو بشير
+💰🌙|من صاحب الذهب اللي سرقه الإدعشري في بداية المسلسل؟|أبو إبراهيم
+📜💈|وش اسم أبو عصام الشخصي في المسلسل؟|شوكت
+📜🗡️|وش الاسم الشخصي للعقيد أبو شهاب؟|هشام
+🇵🇹7️⃣|أي نادٍ سعودي انضم له كريستيانو رونالدو في بداية 2023؟|النصر
+🐅🟡⚫|أي نادٍ من جدة تلقّبه جماهيره بالنمور؟|الاتحاد
+🔵⚪|من بطل دوري روشن موسم 2023–24 بلا أي خسارة؟|الهلال
+🇫🇷🏅|أي نادٍ سعودي تعاقد مع كريم بنزيما صيف 2023؟|الاتحاد
+🏆🌴|أي نادٍ من الأحساء حقق الدوري موسم 2012–13؟|الفتح
+🇷🇸⚽|مين مهاجم الهلال الصربي اللي حلّ ثاني الهدافين في دوري 2023–24؟|ألكسندر ميتروفيتش
+🇵🇹🥅|كم هدف سجّل رونالدو في الدوري فقط موسم 2023–24؟|35 هدفًا
+🇲🇦👟|من سجّل 34 هدفًا للنصر في دوري 2018–19 قبل ما يكسر رونالدو رقمه؟|عبد الرزاق حمد الله
+📊🏆|من أصل 102 نقطة ممكنة، كم نقطة جمع الهلال في دوري 2023–24؟|96 نقطة، من 31 فوزًا و3 تعادلات
+🐺❄️|الذئب الرهيب شعار أي عائلة تحكم وينترفيل في بداية المسلسل؟|آل ستارك
+🐉🥚|كم تنين فقس من البيض في نهاية الموسم الأول؟|ثلاثة
+🧊🏰|وش اسم الحاجز الجليدي اللي يحرسه الحرس الليلي؟|الجدار • The Wall
+🐺⚪|وش اسم ذئب جون سنو الأبيض؟|غوست • Ghost
+🪡🗡️|وش سمّت آريا السيف اللي أهداها جون سنو؟|إبرة • Needle
+🦁🏹|مين قتل تايوين لانستر بالقوس المستعرض؟|ابنه تيريون
+🚪🛡️|وش العبارة الإنجليزية اللي تحوّلت مع التكرار إلى اسم هودور؟|Hold the door
+⚔️🐺|وش اسم السيف الفاليري اللي أعطاه جيور مورمنت لجون سنو؟|لونغ كلو • Longclaw
+🐉🧊|أي تنين من تنانين دينيريس حوّله ملك الليل إلى تنين ميت حي؟|فيسيريون • Viserion
+🍕🍕|بيتزتان، كل وحدة 8 قطع. إذا أكلنا ربع المجموع، كم قطعة تبقى؟|12 قطعة
+🏷️💵|سعر سماعة 150 ريال وعليها خصم 20٪، بكم تشتريها؟|120 ريال
+🕒⏳|الفيلم بدأ 7:45 واستمر 95 دقيقة. متى انتهى؟|9:20
+tri|مثلث قائم، ضلعا القائمة 6 و8 سم. كم طول الوتر؟|10 سم، لأن 36 + 64 = 100 وجذر 100 يساوي 10
+🎲🎲|رميت نردين عاديين. كم نتيجة مرتبة مجموعها 7؟|6 نتائج، لكل رقم على النرد الأول رقم واحد يكمله
+🧮🔢|ثلاثة أعداد صحيحة متتالية مجموعها 72. كم أكبرها؟|25، والأعداد هي 23 و24 و25
+clock|الساعة 3:30 بالضبط. كم درجة الزاوية الأصغر بين العقربين؟|75 درجة، عقرب الساعات تحرّك 15 درجة بعد الثالثة
+🏷️📉|ارتفع سعر سلعة 25٪. كم نسبة الخصم من السعر الجديد عشان ترجع لسعرها الأصلي؟|20٪، مثلًا من 100 إلى 125 ثم نخصم 25 من 125
+🤝👥|في مجلس 8 أشخاص. كل شخص صافح كل واحد مرة. كم مصافحة صارت؟|28، نضرب 8 في 7 ونقسم على 2
+🔴👹|أي فريق من مانشستر لقبه الشياطين الحمر؟|مانشستر يونايتد
+🇪🇬👑|مع أي نادٍ فاز محمد صلاح بالبريميرليغ موسم 2019–20؟|ليفربول
+🔵🌙|أي فريق من مانشستر يلعب مبارياته على ملعب الاتحاد؟|مانشستر سيتي
+🦊🏆|من حقق مفاجأة الفوز بالدوري موسم 2015–16؟|ليستر سيتي
+🛡️0️⃣|أي فريق أنهى موسم 2003–04 في البريميرليغ بلا خسارة؟|أرسنال
+🇳🇴⚽|من سجّل 36 هدفًا في أول موسم له بالبريميرليغ عام 2022–23؟|إيرلينغ هالاند
+👟2️⃣6️⃣0️⃣|مين المهاجم الإنجليزي اللي سجل 260 هدفًا في البريميرليغ مع بلاكبيرن ونيوكاسل؟|آلان شيرر
+⏱️🏆|ضد أي فريق سجل أغويرو هدف حسم اللقب في الوقت بدل الضائع عام 2012؟|كوينز بارك رينجرز • QPR
+🏆🌹|أي فريق فاز بالدوري موسم 1994–95 بقيادة كيني دالغليش؟|بلاكبيرن روفرز
+🐎🇺🇸|أي شركة أمريكية تصنع الموستنج؟|فورد
+🇯🇵🚗|أي شركة يابانية تصنع الكامري؟|تويوتا
+🏎️8️⃣|في محرك V8، وش يمثّل الرقم 8؟|عدد الأسطوانات
+🐎💨|في موستنج GT وش تعني الـ 5.0 على الرفرف؟|سعة المحرك باللتر
+🛞🛑|وش وظيفة نظام ABS عند الفرملة القوية؟|منع انغلاق العجلات للمساعدة على التحكم بالتوجيه
+💨⚙️|وش مصدر الطاقة اللي يدير توربين التيربو التقليدي؟|تدفّق غازات العادم
+tire|في مقاس الكفر الظاهر، وش يعني الرقم 35 بالضبط؟|ارتفاع الجدار الجانبي يساوي 35٪ من عرض الإطار الاسمي
+🔄🛞|وش اسم القطعة اللي تسمح للعجلتين الدافعتين بالدوران بسرعات مختلفة في المنعطف؟|الدفرنس أو الترس التفاضلي
+⚙️🔥|رتّب أشواط محرك البنزين الرباعي بدءًا من دخول الهواء.|السحب، الضغط، القدرة أو الاحتراق والتمدد، العادم
+🇯🇵🗼|وش عاصمة الدولة اللي علمها ظاهر؟|طوكيو، عاصمة اليابان
+🌊🌏|وش أكبر محيط على الأرض من حيث المساحة؟|المحيط الهادئ
+🪐🔭|وش أكبر كوكب في المجموعة الشمسية؟|المشتري
+🦘🏛️|وش عاصمة أستراليا؟|كانبرا
+☀️🌡️|أي كوكب هو الأعلى في متوسط حرارة سطحه رغم أنه ثاني أقرب كوكب للشمس؟|الزهرة
+🌍🗣️|وش اللغة الرسمية للبرازيل؟|البرتغالية
+🌑🚫|كوكبان فقط في مجموعتنا الشمسية بلا أقمار طبيعية. سمّهما.|عطارد والزهرة
+🗺️🌊|وش اسم المضيق اللي يفصل إسبانيا عن المغرب؟|مضيق جبل طارق
+🧪💡|أي عنصر كيميائي رمزه W ويُستخدم في فتيل المصباح المتوهج التقليدي؟|التنغستن أو الولفرام`.split('\n').map(x=>x.split('|'))
+const $=s=>document.querySelector(s),d=$('#quiz'),key='lamma3'
+let g
+function fresh(names=['الفريق الأول','الفريق الثاني']){
+let deck=[]
+for(let i=0;i<63;i+=3){let a=[i,i+1,i+2];deck.push(a.splice(Math.floor(Math.random()*3),1)[0],a[Math.floor(Math.random()*2)])}
+return {deck,names,log:[]}}
+try{g=JSON.parse(localStorage.getItem(key))}catch{}
+g=g||fresh()
+function points(i){return (1+Math.floor(i%6/2))*200}
+function draw(){
+try{localStorage.setItem(key,JSON.stringify(g))}catch{}
+let sum=[0,0],used=new Map(g.log)
+for(let [i,w] of g.log)if(w<2)sum[w]+=points(i)
+$('#score').replaceChildren(...g.names.map((name,k)=>{
+let b=document.createElement('button');b.className=k?'b':'a';b.textContent=name+' ✎';b.onclick=()=>{let n=prompt('اسم الفريق',name);if(n?.trim()){g.names[k]=n.trim().slice(0,18);draw()}}
+let s=document.createElement('strong');s.textContent=sum[k];b.append(s);return b}))
+$('#back').disabled=!used.size
+$('#count').textContent=used.size+' من 42'
+$('progress').value=used.size
+$('#end').textContent=used.size===42?(sum[0]===sum[1]?'تعادل الفريقين!':'🏆 فاز '+g.names[+(sum[1]>sum[0])]):''
+$('main').innerHTML=topics.map((t,k)=>{
+let tiles='',done=0
+for(let j of [0,2,4,1,3,5]){
+let i=k*6+j,w=used.get(i);done+=+used.has(i)
+tiles+='<button onclick="ask('+i+')" '+(used.has(i)?'disabled':'')+'>'+(['🟦','🟥','—'][w]||points(i))+'</button>'}
+return '<article style="--t:'+colors[k]+'"><h3><i>'+icon[k]+'</i>'+t+'<small>'+done+' / 6</small></h3><div class="tiles">'+tiles+'</div></article>'}).join('')}
+function undo(){let last=g.log.pop();draw();if(last)ask(last[0],true)}
+function resetGame(){if(confirm('تبدأ جولة عشوائية جديدة وتصفّر النقاط؟')){g=fresh(g.names);draw();scrollTo(0,0)}}
+function art(s){
+if(s==='tire')return '<b style="font: bold 27px monospace">275/<em>35</em> R19</b>'
+if(!['tri','clock'].includes(s))return s
+return '<svg viewBox="0 0 180 120" stroke="#ffe082" stroke-width="3" fill="none">'+(s==='tri'?'<path d="M30 10V100H150Z M30 88h12v12"/><g stroke="none" fill="white" font-size="18"><text x="10" y="65">6</text><text x="85" y="118">8</text><text x="97" y="48">?</text></g>':'<circle cx="90" cy="60" r="55"/>'+Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+' 90 60)" d="M90 9v6"/>').join('')+'<path stroke-width="5" d="M90 101V60L119 67.77"/>')+'</svg>'}
+function ask(i,show=false){
+if(new Map(g.log).has(i))return
+let [pic,q,a]=bank[g.deck[i]]
+d.innerHTML='<div class="row"><b>'+topics[Math.floor(i/6)]+'</b><em>'+points(i)+' نقطة</em><button onclick="this.closest(&quot;dialog&quot;).close()">رجوع</button></div><figure>'+art(pic)+'</figure><h2>'+q+'</h2>'+(show?'<h2><em>'+a+'</em></h2><p>مين جاوب صح؟</p><div class="row"><button class="a"></button><button class="b"></button></div><button class="none">ما أحد عرف الإجابة</button>':'<button class="go">اكشف الإجابة</button>')
+if(show)d.querySelectorAll('.a,.b,.none').forEach((b,w)=>{if(w<2)b.textContent=g.names[w];b.onclick=()=>{if(!d.open)return;d.close();g.log.push([i,w]);draw();if(g.log.length===42)scrollTo(0,0)}})
+else d.querySelector('.go').onclick=()=>ask(i,true)
+if(!d.open)d.showModal();d.scrollTop=0
+}
+draw()
+</script></html>
